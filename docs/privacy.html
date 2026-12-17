@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SD Downloader · Confidentialité / Privacy / Privacidad / Privacidade</title>
+<title>SD Downloader · Confidentialité / Privacy / Privacidad / Privacidade / Gizlilik / Privacy (Italiano)</title>
 <!-- Copie en ligne de extension/privacy.html (styles de popup.css inclus). -->
 <style>
 :root {
@@ -88,6 +88,9 @@ body.page .popx { display: none; }
 textarea.field.area { display: block; resize: vertical; min-height: 96px; line-height: 1.45; font: inherit; font-weight: 600; color: inherit; margin-bottom: 4px; }
 .field.bad { border-color: var(--red); }
 .hint.bad { color: var(--red); margin: -4px 0 10px; }
+/* Lien collé refusé (v0.4.78) : encadré rouge, impossible à manquer. */
+.hint.linkbad { margin: 10px 0 14px; padding: 10px 12px; border-radius: 12px; background: rgba(255, 122, 107, 0.1); border: 1px solid rgba(255, 122, 107, 0.45); color: var(--red); font-size: 13px; font-weight: 700; line-height: 1.4; text-align: left; }
+.hint.linkbad::before { content: "❌ " / ""; }
 .field.drop { border-color: var(--accent); background: var(--accent-soft); }
 select.field { appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%);
   background-position: calc(100% - 16px) 50%, calc(100% - 11px) 50%; background-size: 5px 5px; background-repeat: no-repeat; }
@@ -194,7 +197,12 @@ select.field { appearance: none; background-image: linear-gradient(45deg, transp
 .list button.tag { background: none; cursor: pointer; color: var(--accent); }
 .list .btns { display: flex; gap: 6px; }
 /* Historique des téléchargements : flèche « › » à droite (la ligne ouvre le bilan complet). */
+.runs li { grid-template-columns: minmax(0, 1fr) auto auto; }
 .runs .n { white-space: normal; line-height: 1.35; }
+.runs .n .fix { color: var(--accent); font-weight: 700; }
+.runs .cnt { font-size: 15px; font-weight: 800; color: var(--muted); white-space: nowrap; }
+.runs .cnt.ok { color: var(--green); }
+.runs .cnt small { font-size: 11px; font-weight: 600; color: var(--muted); }
 .runs .go { color: var(--muted); font-size: 20px; line-height: 1; padding: 0 2px; }
 .runs li:hover .go, .runs li:focus-visible .go { color: var(--accent); }
 /* Sons à récupérer soi-même : repliés par défaut (titre et nombre), pour laisser la place aux sons téléchargés. */
@@ -205,6 +213,9 @@ select.field { appearance: none; background-image: linear-gradient(45deg, transp
 .todo .chev { color: var(--muted); font-size: 20px; line-height: 1; transition: transform 0.15s; }
 .todo[open] .chev { transform: rotate(180deg); }
 .todo[open] summary { margin-bottom: 10px; }
+/* v0.4.59 (Luigi) : catégorie ouverte, son titre reste en haut pendant qu'on fait défiler ses sons ; un clic dessus la
+   referme. Fond plein pour que les sons passent dessous ; marges négatives = la largeur de la carte. */
+.todo[open] > summary { position: sticky; top: 0; z-index: 3; margin: -12px -12px 10px; padding: 12px; background: var(--card); border-radius: var(--radius) var(--radius) 0 0; }
 .todo .hint { margin: 0 0 10px; }
 .todo .list { margin: 0; max-height: none; }
 /* Autres sons : même barre, dépliée à l'ouverture du popup, repliable d'un clic. */
@@ -231,7 +242,7 @@ p.center { text-align: center; margin: 0 0 6px; }
 
 /* Guide de la première installation */
 .guide, #view-finish { margin-top: 16px; }
-.gbar { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 10px; }
+.gbar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 10px; }
 .gbar span { height: 5px; border-radius: 999px; background: var(--card-2); border: 1px solid var(--line); }
 .gbar span.on { background: var(--accent); border-color: var(--accent); }
 .guide .kicker { margin-bottom: 8px; }
@@ -240,6 +251,7 @@ p.center { text-align: center; margin: 0 0 6px; }
 .guide .actions { margin: 12px 0 0; }
 .gstatus { margin: 0 0 4px; font-weight: 700; font-size: 13px; color: var(--muted); min-height: 18px; }
 .gstatus.ok { color: var(--accent); }
+#g4Status { margin-top: 12px; }
 .btn.wide { width: 100%; margin-top: 10px; }
 .ask { position: relative; border-color: rgba(255, 90, 44, 0.45); margin-top: 12px; }
 .ask .now-title { padding-right: 26px; }
@@ -343,7 +355,7 @@ body.sum-open { min-height: 590px; }
 .sum-ok h3 { color: var(--green); }
 .sum-hint { margin: -4px 0 8px; font-size: 11px; color: var(--muted); }
 .sum-paid > summary { font-size: 13px; font-weight: 800; color: var(--muted); cursor: pointer; list-style-position: inside; }
-.sum-paid[open] > summary { margin-bottom: 8px; }
+.sum-paid[open] > summary { margin-bottom: 8px; position: sticky; top: 0; z-index: 2; padding: 4px 0; background: var(--card); }
 .sum-paid .sum-list li b { color: var(--muted); }
 .sum-list li .more { padding: 0; font-size: 12px; }
 .sum-box .modal-icon, .sum-box h2, .sum-when { text-align: center; }
@@ -351,6 +363,12 @@ body.sum-open { min-height: 590px; }
 .sum-box .modal-icon { display: none; }
 .sum-box h2 { font-size: 18px; }
 .sum-when { margin: -4px 0 2px; font-size: 12px; font-weight: 700; color: var(--muted); }
+/* v0.4.78 : invitation à laisser un avis (après un téléchargement réussi). */
+.sum-review { border: 1px solid var(--line); border-radius: 12px; background: var(--card-2); padding: 10px 12px; }
+.sum-review p { margin: 0 0 8px; font-size: 12px; line-height: 1.4; color: var(--text); }
+.sum-review-btns { display: flex; align-items: center; gap: 12px; }
+.sum-review-btns .link { color: var(--muted); font-weight: 600; white-space: nowrap; }
+.sum-review-btns .link:hover { color: var(--text); }
 .sum-error { margin: 0; padding: 9px 11px; border-radius: 12px; background: rgba(255, 122, 107, 0.1); border: 1px solid rgba(255, 122, 107, 0.35); color: var(--red); font-weight: 700; font-size: 12px; }
 /* Chiffres du bilan (22/11, Luigi : les pastilles faisaient « moche et bordélique ») : une seule carte, les
    téléchargés en grand, puis les autres chiffres en liste (libellé à gauche, chiffre à droite). La place reste aux listes. */
@@ -391,15 +409,15 @@ body.touring { min-height: 580px; }
 .tour-arrow { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
 #tourPath { fill: none; stroke: var(--accent); stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 220; stroke-dashoffset: 0; animation: tour-draw 0.45s ease-out; }
 @keyframes tour-draw { from { stroke-dashoffset: 220; } to { stroke-dashoffset: 0; } }
-.tour-box { position: fixed; background: var(--card); border: 1px solid rgba(255, 90, 44, 0.5); border-radius: var(--radius); padding: 14px 16px 12px; box-shadow: 0 14px 40px rgba(0, 0, 0, 0.55); }
+.tour-box { position: fixed; max-height: calc(100vh - 24px); overflow-y: auto; overscroll-behavior: contain; background: var(--card); border: 1px solid rgba(255, 90, 44, 0.5); border-radius: var(--radius); padding: 14px 16px 12px; box-shadow: 0 14px 40px rgba(0, 0, 0, 0.55); }
 .tour-count { margin: 0 0 4px; font-size: 10px; font-weight: 800; letter-spacing: 0.12em; color: var(--accent); text-transform: uppercase; }
 .tour-box h2 { margin: 0 30px 6px 0; font-size: 16px; font-weight: 800; line-height: 1.25; }
 .tour-text { white-space: pre-line; margin: 0 0 12px; font-size: 13px; line-height: 1.45; color: var(--muted); }
-.tour-img { display: block; width: 100%; height: auto; border-radius: 14px; margin: 0 0 12px; }
+/* Hauteur limitée (17/12) : en espagnol et en portugais, les boutons du guide sortaient de la fenêtre. */
+.tour-img { display: block; max-width: 100%; max-height: 130px; border-radius: 14px; margin: 0 auto 12px; }
 .tour-nav { display: flex; gap: 8px; justify-content: flex-end; }
 .tour-nav .btn { padding: 8px 14px; font-size: 13px; }
 @media (prefers-reduced-motion: reduce) { #tourPath { animation: none; } }
-
 </style>
 <style>
   body.page .shell { width: 560px; }
@@ -411,20 +429,20 @@ body.touring { min-height: 580px; }
 </head>
 <body class="page">
 <main class="shell">
-  <!-- Règles de confidentialité de l'extension (v0.4.31), en français, en anglais, en espagnol (v0.4.72) puis en portugais du Brésil (v0.4.74). Même texte que la page publiée pour le Chrome Web Store. -->
+  <!-- Règles de confidentialité de l'extension (v0.4.31), en français, en anglais, en espagnol (v0.4.72), en portugais du Brésil (v0.4.74), puis en turc et en italien (v0.4.78). Même texte que la page publiée pour le Chrome Web Store. -->
   <h1>SD Downloader · Confidentialité</h1>
-  <p class="hint">Mise à jour : 24 novembre 2026. SD Downloader n'a pas de serveur : rien n'est envoyé à son auteur.</p>
+  <p class="hint">Mise à jour : 17 décembre 2026. SD Downloader n'a pas de serveur : rien n'est envoyé à son auteur, sauf le diagnostic quand tu signales un problème.</p>
 
   <p class="lang">Français</p>
   <div class="card">
     <h2>Ce qui reste dans ton Chrome</h2>
-    <p>Ton prénom, ton e-mail, tes réglages (dossier, commentaires, rythme), ton profil SoundCloud (identifiant, nom, photo), l'heure de tes derniers reposts (pour respecter la limite de SoundCloud), l'historique des sons et le journal d'activité sont gardés dans le stockage de l'extension, dans ce profil Chrome. Ils ne sont jamais envoyés à l'auteur de SD Downloader ni à un service de statistiques. Pas de publicité, pas de revente.</p>
+    <p>Ton prénom, ton e-mail, tes réglages (dossier, commentaires, rythme), ton profil SoundCloud (identifiant, nom, photo), l'heure de tes derniers reposts (pour respecter la limite de SoundCloud), l'historique des sons et le journal d'activité sont gardés dans le stockage de l'extension, dans ce profil Chrome. Ils ne sont jamais envoyés à un service de statistiques. Seule exception : quand tu cliques « Signaler le problème » ou « Signaler un blocage à Luigi », un diagnostic part dans un formulaire Google de l'auteur (version de l'extension et de Chrome, réglages, chiffres et titres du dernier téléchargement, derniers sons et leurs liens, journal d'activité). Ton e-mail, ton prénom et ton compte SoundCloud y sont masqués. Il sert seulement à corriger l'extension. Pas de publicité, pas de revente.</p>
   </div>
   <div class="card">
     <h2>Ce qui est envoyé, et à qui</h2>
     <ul class="bullets">
       <li><strong>SoundCloud</strong> : avec ton compte connecté, l'extension lit tes likes, télécharge les sons offerts et fait ce que chaque gate demande (suivre, liker, reposter, publier un commentaire tiré de ta liste). Elle lit ton jeton de connexion SoundCloud dans Chrome pour parler à SoundCloud, sans le copier ailleurs.</li>
-      <li><strong>Sites de gates</strong> (Hypeddit, Droploud, Pump Your Sound, Sick Taste, HypeLoves, Gaterush, WavinBox, Linksr, StillHype, Fangate) : ton prénom et ton e-mail, tapés dans leur formulaire pour débloquer le son. Le site et l'artiste les reçoivent et peuvent t'écrire ; leurs propres règles de confidentialité s'appliquent.</li>
+      <li><strong>Sites de gates</strong> (Hypeddit, Droploud, Pump Your Sound, Sick Taste, HypeLoves, Gaterush, WavinBox, Linksr, StillHype, Fangate, Valorizd, Ōtocracy, Download Gater) : ton prénom et ton e-mail, tapés dans leur formulaire pour débloquer le son. Le site et l'artiste les reçoivent et peuvent t'écrire ; leurs propres règles de confidentialité s'appliquent.</li>
       <li><strong>Spotify</strong> : seulement si un gate le demande et que tu y es déjà connecté, l'autorisation de son application.</li>
       <li><strong>Hébergeurs de fichiers</strong> (Dropbox, Google Drive, WeTransfer, MEGA, MediaFire, Bandcamp, Amazon S3…) : seulement pour télécharger le fichier. Le cookie Dropbox sert uniquement à lire la liste d'un dossier partagé.</li>
       <li><strong>Raccourcisseurs de liens</strong> (bit.ly, TinyURL…) : l'adresse d'un lien raccourci trouvé sur la page d'un son, pour voir où il mène, sans tes cookies.</li>
@@ -442,16 +460,16 @@ body.touring { min-height: 580px; }
   </div>
 
   <p class="lang" lang="en">English</p>
-  <p class="hint" lang="en">Updated: 24 November 2026. SD Downloader has no server: nothing is sent to its author.</p>
+  <p class="hint" lang="en">Updated: 17 December 2026. SD Downloader has no server: nothing is sent to its author, except the diagnostic when you report a problem.</p>
   <div class="card" lang="en">
     <h2>What stays in your Chrome</h2>
-    <p>Your first name, email, settings (folder, comments, pace), SoundCloud profile (id, name, picture), the time of your latest reposts (to respect SoundCloud's limit), track history and activity log are kept in the extension's storage, in this Chrome profile. They are never sent to SD Downloader's author or to any analytics service. No ads, no selling.</p>
+    <p>Your first name, email, settings (folder, comments, pace), SoundCloud profile (id, name, picture), the time of your latest reposts (to respect SoundCloud's limit), track history and activity log are kept in the extension's storage, in this Chrome profile. They are never sent to any analytics service. Only exception: when you click "Report the problem" or "Report a problem to Luigi", a diagnostic goes to a Google form of the author (extension and Chrome version, settings, counts and titles of the last download, latest tracks and their links, activity log). Your email, first name and SoundCloud account are masked in it. It is only used to fix the extension. No ads, no selling.</p>
   </div>
   <div class="card" lang="en">
     <h2>What is sent, and to whom</h2>
     <ul class="bullets">
       <li><strong>SoundCloud</strong>: with your signed-in account, the extension reads your likes, downloads the tracks artists give away and does what each gate asks (follow, like, repost, post a comment picked from your list). It reads your SoundCloud sign-in token in Chrome to talk to SoundCloud, without copying it anywhere else.</li>
-      <li><strong>Gate sites</strong> (Hypeddit, Droploud, Pump Your Sound, Sick Taste, HypeLoves, Gaterush, WavinBox, Linksr, StillHype, Fangate): your first name and email, typed into their form to unlock the track. The site and the artist receive them and may email you; their own privacy policies apply.</li>
+      <li><strong>Gate sites</strong> (Hypeddit, Droploud, Pump Your Sound, Sick Taste, HypeLoves, Gaterush, WavinBox, Linksr, StillHype, Fangate, Valorizd, Ōtocracy, Download Gater): your first name and email, typed into their form to unlock the track. The site and the artist receive them and may email you; their own privacy policies apply.</li>
       <li><strong>Spotify</strong>: only when a gate asks for it and you are already signed in, the authorization of its app.</li>
       <li><strong>File hosts</strong> (Dropbox, Google Drive, WeTransfer, MEGA, MediaFire, Bandcamp, Amazon S3…): only to download the file. The Dropbox cookie is only used to read the list of a shared folder.</li>
       <li><strong>Link shorteners</strong> (bit.ly, TinyURL…): the address of a short link found on a track's page, to see where it leads, without your cookies.</li>
@@ -468,16 +486,16 @@ body.touring { min-height: 580px; }
     <p>Luigi Hayek, via GitHub: https://github.com/LouidJ</p>
   </div>
   <p class="lang" lang="es" id="es">Español</p>
-  <p class="hint" lang="es">Actualización: 24 de noviembre de 2026. SD Downloader no tiene servidor: no se envía nada a su autor.</p>
+  <p class="hint" lang="es">Actualización: 17 de diciembre de 2026. SD Downloader no tiene servidor: no se envía nada a su autor, salvo el diagnóstico cuando informas de un problema.</p>
   <div class="card" lang="es">
     <h2>Lo que se queda en tu Chrome</h2>
-    <p>Tu nombre, tu correo, tus ajustes (carpeta, comentarios, ritmo), tu perfil de SoundCloud (identificador, nombre, foto), la hora de tus últimos reposts (para respetar el límite de SoundCloud), el historial de temas y el registro de actividad se guardan en el almacenamiento de la extensión, en este perfil de Chrome. Nunca se envían al autor de SD Downloader ni a ningún servicio de estadísticas. Sin publicidad y sin reventa.</p>
+    <p>Tu nombre, tu correo, tus ajustes (carpeta, comentarios, ritmo), tu perfil de SoundCloud (identificador, nombre, foto), la hora de tus últimos reposts (para respetar el límite de SoundCloud), el historial de temas y el registro de actividad se guardan en el almacenamiento de la extensión, en este perfil de Chrome. Nunca se envían a ningún servicio de estadísticas. Única excepción: cuando pulsas «Informar del problema» o «Informar a Luigi de un problema», se envía un diagnóstico a un formulario de Google del autor (versión de la extensión y de Chrome, ajustes, cifras y títulos de la última descarga, últimos temas y sus enlaces, registro de actividad). Tu correo, tu nombre y tu cuenta de SoundCloud aparecen ocultos. Solo sirve para corregir la extensión. Sin publicidad y sin reventa.</p>
   </div>
   <div class="card" lang="es">
     <h2>Lo que se envía y a quién</h2>
     <ul class="bullets">
       <li><strong>SoundCloud</strong>: con la sesión iniciada en tu cuenta, la extensión lee tus likes, descarga los temas que regalan los artistas y hace lo que pide cada gate (follow, like, repost, publicar un comentario elegido de tu lista). Lee tu token de sesión de SoundCloud en Chrome para comunicarse con SoundCloud, sin copiarlo a ningún otro sitio.</li>
-      <li><strong>Sitios de gates</strong> (Hypeddit, Droploud, Pump Your Sound, Sick Taste, HypeLoves, Gaterush, WavinBox, Linksr, StillHype, Fangate): tu nombre y tu correo, escritos en su formulario para desbloquear el tema. El sitio y el artista los reciben y pueden escribirte; se aplican sus propias políticas de privacidad.</li>
+      <li><strong>Sitios de gates</strong> (Hypeddit, Droploud, Pump Your Sound, Sick Taste, HypeLoves, Gaterush, WavinBox, Linksr, StillHype, Fangate, Valorizd, Ōtocracy, Download Gater): tu nombre y tu correo, escritos en su formulario para desbloquear el tema. El sitio y el artista los reciben y pueden escribirte; se aplican sus propias políticas de privacidad.</li>
       <li><strong>Spotify</strong>: solo cuando un gate lo pide y ya tienes la sesión iniciada, se autoriza la app del gate en Spotify.</li>
       <li><strong>Servicios de alojamiento de archivos</strong> (Dropbox, Google Drive, WeTransfer, MEGA, MediaFire, Bandcamp, Amazon S3…): solo para descargar el archivo. La cookie de Dropbox solo sirve para leer la lista de una carpeta compartida.</li>
       <li><strong>Acortadores de enlaces</strong> (bit.ly, TinyURL…): la dirección de un enlace corto encontrado en la página de un tema, para ver adónde lleva, sin tus cookies.</li>
@@ -494,16 +512,16 @@ body.touring { min-height: 580px; }
     <p>Luigi Hayek, a través de GitHub: https://github.com/LouidJ</p>
   </div>
   <p class="lang" lang="pt-BR" id="pt">Português (Brasil)</p>
-  <p class="hint" lang="pt-BR">Atualização: 24 de novembro de 2026. O SD Downloader não tem servidor: nada é enviado ao autor.</p>
+  <p class="hint" lang="pt-BR">Atualização: 17 de dezembro de 2026. O SD Downloader não tem servidor: nada é enviado ao autor, exceto o diagnóstico quando você informa um problema.</p>
   <div class="card" lang="pt-BR">
     <h2>O que fica no seu Chrome</h2>
-    <p>Seu nome, seu e-mail, seus ajustes (pasta, comentários, ritmo), seu perfil do SoundCloud (identificador, nome, foto), o horário dos seus últimos reposts (para respeitar o limite do SoundCloud), o histórico de faixas e o registro de atividade ficam guardados no armazenamento da extensão, neste perfil do Chrome. Eles nunca são enviados ao autor do SD Downloader nem a nenhum serviço de estatísticas. Sem publicidade e sem revenda.</p>
+    <p>Seu nome, seu e-mail, seus ajustes (pasta, comentários, ritmo), seu perfil do SoundCloud (identificador, nome, foto), o horário dos seus últimos reposts (para respeitar o limite do SoundCloud), o histórico de faixas e o registro de atividade ficam guardados no armazenamento da extensão, neste perfil do Chrome. Eles nunca são enviados a nenhum serviço de estatísticas. Única exceção: quando você clica em “Informar o problema” ou “Informar um problema ao Luigi”, um diagnóstico vai para um formulário do Google do autor (versão da extensão e do Chrome, ajustes, números e títulos do último download, últimas faixas e seus links, registro de atividade). Seu e-mail, seu nome e sua conta do SoundCloud ficam ocultos. Ele serve só para corrigir a extensão. Sem publicidade e sem revenda.</p>
   </div>
   <div class="card" lang="pt-BR">
     <h2>O que é enviado e para quem</h2>
     <ul class="bullets">
       <li><strong>SoundCloud</strong>: com a sua conta conectada, a extensão lê seus likes, baixa as faixas que os artistas oferecem e faz o que cada gate pede (follow, like, repost, publicar um comentário escolhido da sua lista). Ela lê seu token de sessão do SoundCloud no Chrome para se comunicar com o SoundCloud, sem copiá-lo para nenhum outro lugar.</li>
-      <li><strong>Sites de gates</strong> (Hypeddit, Droploud, Pump Your Sound, Sick Taste, HypeLoves, Gaterush, WavinBox, Linksr, StillHype, Fangate): seu nome e seu e-mail, escritos no formulário deles para desbloquear a faixa. O site e o artista recebem esses dados e podem te escrever; valem as políticas de privacidade deles.</li>
+      <li><strong>Sites de gates</strong> (Hypeddit, Droploud, Pump Your Sound, Sick Taste, HypeLoves, Gaterush, WavinBox, Linksr, StillHype, Fangate, Valorizd, Ōtocracy, Download Gater): seu nome e seu e-mail, escritos no formulário deles para desbloquear a faixa. O site e o artista recebem esses dados e podem te escrever; valem as políticas de privacidade deles.</li>
       <li><strong>Spotify</strong>: só quando um gate pede e você já está conectado, o app do gate é autorizado no Spotify.</li>
       <li><strong>Serviços de hospedagem de arquivos</strong> (Dropbox, Google Drive, WeTransfer, MEGA, MediaFire, Bandcamp, Amazon S3…): só para baixar o arquivo. O cookie do Dropbox serve apenas para ler a lista de uma pasta compartilhada.</li>
       <li><strong>Encurtadores de links</strong> (bit.ly, TinyURL…): o endereço de um link curto encontrado na página de uma faixa, para ver aonde ele leva, sem os seus cookies.</li>
@@ -518,6 +536,58 @@ body.touring { min-height: 580px; }
   <div class="card" lang="pt-BR">
     <h2>Contato</h2>
     <p>Luigi Hayek, pelo GitHub: https://github.com/LouidJ</p>
+  </div>
+  <p class="lang" lang="tr" id="tr">Türkçe</p>
+  <p class="hint" lang="tr">Güncelleme: 17 Aralık 2026. SD Downloader'ın sunucusu yoktur: sorun bildirdiğinde gönderilen tanılama raporu dışında yazarına hiçbir şey gönderilmez.</p>
+  <div class="card" lang="tr">
+    <h2>Chrome'unda kalanlar</h2>
+    <p>Adın, e-postan, ayarların (klasör, yorumlar, hız), SoundCloud profilin (kullanıcı ID'si, ad, fotoğraf), son repostlarının saatleri (SoundCloud'un sınırına uymak için), parça geçmişi ve etkinlik günlüğü, uzantının bu Chrome profilindeki depolama alanında saklanır. Hiçbir zaman bir istatistik hizmetine gönderilmez. Tek istisna: “Sorunu bildir” veya “Luigi'ye sorun bildir” düğmesine tıkladığında, yazarın Google formuna bir tanılama raporu gönderilir (uzantının ve Chrome'un sürümü, ayarlar, son indirmenin sayıları ve parça adları, son parçalar ve bağlantıları, etkinlik günlüğü). E-postan, adın ve SoundCloud hesabın bu raporda gizlenir. Sadece uzantıyı düzeltmek için kullanılır. Reklam yok, veri satışı yok.</p>
+  </div>
+  <div class="card" lang="tr">
+    <h2>Ne gönderiliyor, kime</h2>
+    <ul class="bullets">
+      <li><strong>SoundCloud</strong>: uzantı, giriş yaptığın hesapla beğenilerini okur, sunulan parçaları indirir ve her gate'in istediğini yapar (takip etmek, beğenmek, repostlamak, listenden seçilen bir yorumu yayınlamak). SoundCloud ile iletişim kurmak için Chrome'daki SoundCloud oturum anahtarını okur, onu başka bir yere kopyalamaz.</li>
+      <li><strong>Gate siteleri</strong> (Hypeddit, Droploud, Pump Your Sound, Sick Taste, HypeLoves, Gaterush, WavinBox, Linksr, StillHype, Fangate, Valorizd, Ōtocracy, Download Gater): parçanın kilidini açmak için formlarına yazılan adın ve e-postan. Site ve sanatçı bunları alır ve sana yazabilir; onların kendi gizlilik kuralları geçerlidir.</li>
+      <li><strong>Spotify</strong>: sadece bir gate isterse ve Spotify'a zaten giriş yapmışsan, gate'in uygulamasına izin verilir.</li>
+      <li><strong>Dosya paylaşım siteleri</strong> (Dropbox, Google Drive, WeTransfer, MEGA, MediaFire, Bandcamp, Amazon S3…): sadece dosyayı indirmek için. Dropbox çerezi yalnızca paylaşılan bir klasörün listesini okumaya yarar.</li>
+      <li><strong>Bağlantı kısaltıcılar</strong> (bit.ly, TinyURL…): bir parçanın sayfasında bulunan kısa bağlantının adresi, nereye gittiğini görmek için, çerezlerin olmadan.</li>
+      <li><strong>GitHub</strong>: uzantı günde bir kez, asla tıklanmaması gereken düğmeleri tanımasına yardımcı olan herkese açık bir kelime listesini okur. Oraya hiçbir şey gönderilmez.</li>
+    </ul>
+    <p>Uzantı asla şifre yazmaz, hesap açmaz ve hiçbir şey için ödeme yapmaz.</p>
+  </div>
+  <div class="card" lang="tr">
+    <h2>Verilerini değiştirmek veya silmek</h2>
+    <p>Ad, e-posta ve yorumlar Ayarlar'dan değiştirilir. Etkinlik → “Temizle” geçmişi, günlüğü ve planlanan yeni denemeleri siler. Uzantıyı kaldırmak, sakladığı her şeyi siler. Bir gate'e daha önce verilmiş e-postayı sildirmek için o siteye veya sanatçıya başvur (e-postalarındaki abonelikten çıkma bağlantısı).</p>
+  </div>
+  <div class="card" lang="tr">
+    <h2>İletişim</h2>
+    <p>Luigi Hayek, GitHub üzerinden: https://github.com/LouidJ</p>
+  </div>
+  <p class="lang" lang="it" id="it">Italiano</p>
+  <p class="hint" lang="it">Aggiornamento: 17 dicembre 2026. SD Downloader non ha un server: non viene inviato niente al suo autore, tranne il report diagnostico quando segnali un problema.</p>
+  <div class="card" lang="it">
+    <h2>Cosa resta nel tuo Chrome</h2>
+    <p>Il tuo nome, la tua e-mail, le tue impostazioni (cartella, commenti, ritmo), il tuo profilo SoundCloud (ID utente, nome, foto), l'ora dei tuoi ultimi repost (per rispettare il limite di SoundCloud), la cronologia dei brani e il registro delle attività sono conservati nello spazio di archiviazione dell'estensione, in questo profilo Chrome. Non vengono mai inviati a un servizio di statistiche. Unica eccezione: quando clicchi «Segnala il problema» o «Segnala un problema a Luigi», un report diagnostico viene inviato a un modulo Google dell'autore (versione dell'estensione e di Chrome, impostazioni, numeri e titoli dell'ultimo download, ultimi brani e relativi link, registro delle attività). La tua e-mail, il tuo nome e il tuo account SoundCloud sono nascosti nel report. Serve solo a correggere l'estensione. Nessuna pubblicità, nessuna rivendita.</p>
+  </div>
+  <div class="card" lang="it">
+    <h2>Cosa viene inviato, e a chi</h2>
+    <ul class="bullets">
+      <li><strong>SoundCloud</strong>: con il tuo account connesso, l'estensione legge i tuoi like, scarica i brani offerti dagli artisti e fa quello che chiede ogni gate (seguire, mettere like, fare repost, pubblicare un commento scelto dalla tua lista). Legge il tuo token di accesso a SoundCloud in Chrome per comunicare con SoundCloud, senza copiarlo altrove.</li>
+      <li><strong>Siti di gate</strong> (Hypeddit, Droploud, Pump Your Sound, Sick Taste, HypeLoves, Gaterush, WavinBox, Linksr, StillHype, Fangate, Valorizd, Ōtocracy, Download Gater): il tuo nome e la tua e-mail, scritti nel loro modulo per sbloccare il brano. Il sito e l'artista li ricevono e possono scriverti; valgono le loro norme sulla privacy.</li>
+      <li><strong>Spotify</strong>: solo se un gate lo chiede e hai già effettuato l'accesso, l'autorizzazione della sua app.</li>
+      <li><strong>Siti di condivisione file</strong> (Dropbox, Google Drive, WeTransfer, MEGA, MediaFire, Bandcamp, Amazon S3…): solo per scaricare il file. Il cookie di Dropbox serve solo a leggere l'elenco di una cartella condivisa.</li>
+      <li><strong>Servizi per abbreviare i link</strong> (bit.ly, TinyURL…): l'indirizzo di un link breve trovato nella pagina di un brano, per vedere dove porta, senza i tuoi cookie.</li>
+      <li><strong>GitHub</strong>: una volta al giorno, l'estensione legge una lista pubblica di parole che la aiuta a riconoscere i pulsanti da non cliccare mai. Lì non viene inviato niente.</li>
+    </ul>
+    <p>L'estensione non inserisce mai password, non crea nessun account e non paga niente.</p>
+  </div>
+  <div class="card" lang="it">
+    <h2>Modificare o cancellare i tuoi dati</h2>
+    <p>Nome, e-mail e commenti si modificano in Impostazioni. Attività → «Svuota» cancella la cronologia, il registro e i nuovi tentativi previsti. Disinstallare l'estensione cancella tutto quello che conservava. Per far rimuovere un'e-mail già data a un gate, contatta quel sito o l'artista (link di annullamento dell'iscrizione nelle loro e-mail).</p>
+  </div>
+  <div class="card" lang="it">
+    <h2>Contatti</h2>
+    <p>Luigi Hayek, tramite GitHub: https://github.com/LouidJ</p>
   </div>
 </main>
 </body>
